@@ -1,0 +1,195 @@
+<!DOCTYPE html> 
+<html lang="en">  
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Color Palette Generator</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to left, #667eea, #764ba2);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #1c0f07;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background-color: #deece4;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+            box-shadow: 0 5px 10px rgba(3, 88, 22, 0.2);
+        }
+
+        #palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .color-box {
+            height: 130px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 10px;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .color-box:hover {
+            transform: scale(1.03);
+        }
+
+        .hex {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 6px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #231985;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        button:hover {
+            background: #300f60;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            #palette {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            #palette {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+
+            .color-box {
+                height: 110px;
+            }
+
+            .hex {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Random Color Palette Generator</h1>
+
+        <button onclick="generatePalette()">Generate Palette</button>
+
+        <div id="palette"></div>
+    </div>
+
+    <script>
+        function randomColor() {
+            let hex = "#" + Math.floor(Math.random() * 16777215)
+                .toString(16)
+                .padStart(6, '0');
+            return hex;
+        }
+
+        function generatePalette() {
+            const palette = document.getElementById("palette");
+            palette.innerHTML = "";
+
+            for (let i = 0; i < 8; i++) {
+                let color = randomColor();
+
+                let box = document.createElement("div");
+                box.className = "color-box";
+                box.style.background = color;
+
+                let hexText = document.createElement("div");
+                hexText.className = "hex";
+                hexText.textContent = color;
+                hexText.onclick = () => copyToClipboard(color);
+
+                box.appendChild(hexText);
+                palette.appendChild(box);
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            alert("Copied: " + text);
+        }
+
+        function loadDefaultColors() {
+            const defaultColors = ["#FF5733", "#33C1FF", "#8D33FF", "#33FF57"]; // 4 colors
+            const palette = document.getElementById("palette");
+
+            defaultColors.forEach(color => {
+                let box = document.createElement("div");
+                box.className = "color-box";
+                box.style.background = color;
+
+                let hexText = document.createElement("div");
+                hexText.className = "hex";
+                hexText.textContent = color;
+                hexText.onclick = () => copyToClipboard(color);
+
+                box.appendChild(hexText);
+                palette.appendChild(box);
+            });
+        }
+
+        window.onload = loadDefaultColors;  
+
+    </script>
+
+</body>
+</html>
